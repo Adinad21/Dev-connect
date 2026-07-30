@@ -8,6 +8,7 @@ import { connectDB } from "./services/db.js";
 import authRoutes from "./routes/auth.js";
 import { registerQueueHandlers } from "./sockets/queueHandler.js";
 import { startMatchPoller } from "./services/matchmaking.js";
+import { attachYjsServer } from "./services/yjsServer.js";
 
 const app = express();
 
@@ -51,6 +52,8 @@ io.on("connection", (socket) => {
   socket.join(`user:${socket.data.userId}`);
   registerQueueHandlers(socket);
 });
+
+attachYjsServer(httpServer);
 
 const PORT = process.env.PORT || 5000;
 

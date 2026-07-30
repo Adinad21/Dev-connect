@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import redis from "./redisClient.js";
 import User from "../models/User.js";
+import { registerSession } from "./sessionRegistry.js";
 
 const POLL_INTERVAL_MS = 3000;
 const QUEUE_KEY_PATTERN = "queue:*:*";
@@ -42,6 +43,7 @@ async function matchPair(io, userIdA, userIdB) {
   if (!userA || !userB) return;
 
   const sessionId = randomUUID();
+  registerSession(sessionId, [userIdA, userIdB]);
 
   io.to(`user:${userIdA}`).emit("queue:matched", {
     sessionId,

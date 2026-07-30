@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LANGUAGES = ["javascript", "python", "java", "cpp"];
 const SKILL_LEVELS = ["beginner", "intermediate", "advanced"];
 
-export default function Queue({ socket, connected }) {
+export default function Queue({ socket, connected, onMatched }) {
   const [language, setLanguage] = useState(LANGUAGES[0]);
   const [skillLevel, setSkillLevel] = useState(SKILL_LEVELS[0]);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
-  const [match, setMatch] = useState(null);
+  const joinedRef = useRef({ language: null, skillLevel: null });
 
   useEffect(() => {
     if (!socket) return undefined;
@@ -20,12 +20,10 @@ export default function Queue({ socket, connected }) {
 
     const handleLeft = () => {
       setStatus("idle");
-      setMatch(null);
     };
 
     const handleMatched = (payload) => {
-      setStatus("matched");
-      setMatch(payload);
+      onMatched({ ...payload, language: joinedRef.current.language });
     };
 
     const handleError = (payload) => {
@@ -43,28 +41,17 @@ export default function Queue({ socket, connected }) {
       socket.off("queue:matched", handleMatched);
       socket.off("queue:error", handleError);
     };
-  }, [socket]);
+  }, [socket, onMatched]);
 
   const joinQueue = () => {
     setError("");
+    joinedRef.current = { language, skillLevel };
     socket.emit("queue:join", { language, skillLevel });
   };
 
   const leaveQueue = () => {
     socket.emit("queue:leave");
   };
-
-  if (status === "matched" && match) {
-    return (
-      <div className="queue">
-        <h2>Matched!</h2>
-        <p>
-          Paired with <strong>{match.partnerUsername}</strong>
-        </p>
-        <p className="session-id">Session: {match.sessionId}</p>
-      </div>
-    );
-  }
 
   return (
     <div className="queue">
