@@ -18,37 +18,39 @@ function App() {
     setMatch(null);
   };
 
-  if (user) {
-    if (match) {
-      return (
-        <SessionRoom
-          sessionId={match.sessionId}
-          partnerUsername={match.partnerUsername}
-          language={match.language}
-          token={token}
-          username={user.username}
-          socket={socket}
-          onLeave={() => setMatch(null)}
-        />
-      );
-    }
-
+  if (user && match) {
     return (
-      <div className="auth-card">
-        <h1>Welcome, {user.username}</h1>
-        <p>{user.email}</p>
-        <button type="button" onClick={handleLogout}>
-          Log out
-        </button>
-        <Queue socket={socket} connected={connected} onMatched={setMatch} />
-      </div>
+      <SessionRoom
+        sessionId={match.sessionId}
+        partnerUsername={match.partnerUsername}
+        language={match.language}
+        token={token}
+        username={user.username}
+        socket={socket}
+        onLeave={() => setMatch(null)}
+      />
     );
   }
 
-  return authMode === "login" ? (
-    <Login onLogin={login} onSwitchToSignup={() => setAuthMode("signup")} />
-  ) : (
-    <Signup onSignup={signup} onSwitchToLogin={() => setAuthMode("login")} />
+  return (
+    <div className="app-shell">
+      <div className="brand">DevConnect</div>
+
+      {user ? (
+        <div className="auth-card">
+          <h1>Welcome, {user.username}</h1>
+          <p>{user.email}</p>
+          <button type="button" className="btn btn-secondary btn-block" onClick={handleLogout}>
+            Log out
+          </button>
+          <Queue socket={socket} connected={connected} onMatched={setMatch} />
+        </div>
+      ) : authMode === "login" ? (
+        <Login onLogin={login} onSwitchToSignup={() => setAuthMode("signup")} />
+      ) : (
+        <Signup onSignup={signup} onSwitchToLogin={() => setAuthMode("login")} />
+      )}
+    </div>
   );
 }
 

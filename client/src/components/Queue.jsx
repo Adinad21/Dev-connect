@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react";
 
 const LANGUAGES = ["javascript", "python", "java", "cpp"];
 const SKILL_LEVELS = ["beginner", "intermediate", "advanced"];
+const MATCH_TOAST_MS = 1600;
 
 export default function Queue({ socket, connected, onMatched }) {
   const [language, setLanguage] = useState(LANGUAGES[0]);
   const [skillLevel, setSkillLevel] = useState(SKILL_LEVELS[0]);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [matchToast, setMatchToast] = useState(null);
   const joinedRef = useRef({ language: null, skillLevel: null });
 
   useEffect(() => {
@@ -23,7 +25,9 @@ export default function Queue({ socket, connected, onMatched }) {
     };
 
     const handleMatched = (payload) => {
-      onMatched({ ...payload, language: joinedRef.current.language });
+      const enriched = { ...payload, language: joinedRef.current.language };
+      setMatchToast(enriched);
+      setTimeout(() => onMatched(enriched), MATCH_TOAST_MS);
     };
 
     const handleError = (payload) => {
@@ -55,6 +59,8 @@ export default function Queue({ socket, connected, onMatched }) {
 
   return (
     <div className="queue">
+      {matchToast && <div className="toast">Matched with {matchToast.partnerUsername}!</div>}
+
       <h2>Find a partner</h2>
 
       <label htmlFor="language">Language</label>
@@ -90,12 +96,12 @@ export default function Queue({ socket, connected, onMatched }) {
       {status === "waiting" ? (
         <>
           <p className="waiting">Waiting for a match...</p>
-          <button type="button" onClick={leaveQueue}>
+          <button type="button" className="btn btn-secondary" onClick={leaveQueue}>
             Leave queue
           </button>
         </>
       ) : (
-        <button type="button" onClick={joinQueue} disabled={!connected}>
+        <button type="button" className="btn btn-primary" onClick={joinQueue} disabled={!connected}>
           Join queue
         </button>
       )}

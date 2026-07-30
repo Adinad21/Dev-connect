@@ -1,36 +1,52 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --error: #d92d20;
-  --warning-bg: #fdf0d5;
-  --warning-text: #8a5a00;
+  --bg: #0d0e13;
+  --surface: #16181f;
+  --surface-2: #1d202a;
+  --surface-3: #262a35;
+  --border: #262a35;
+  --border-strong: #363b49;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --text-h: #f5f6f8;
+  --text: #a3a9b8;
+  --text-dim: #6b7180;
 
-  font: 16px/145% var(--sans);
-  color-scheme: light dark;
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-bg: rgba(167, 139, 250, 0.14);
+  --accent-contrast: #16181f;
+
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.14);
+
+  --warning: #f0c674;
+  --warning-bg: rgba(240, 198, 116, 0.12);
+
+  --error: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+
+  font: 15px/1.5 var(--sans);
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --error: #f97066;
-    --warning-bg: #3a2e0f;
-    --warning-text: #f0c674;
-  }
 }
 
 body {
@@ -42,10 +58,23 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: var(--space-5);
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 600;
+  margin: 0;
 }
 
 h1 {
-  font-size: 28px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--accent-bg);
   color: var(--text-h);
-  margin: 0 0 24px;
 }

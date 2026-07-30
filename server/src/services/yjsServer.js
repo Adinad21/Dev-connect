@@ -31,7 +31,7 @@ class SharedDoc extends Y.Doc {
       if (conn !== null) {
         const connControlledIds = this.conns.get(conn);
         if (connControlledIds) {
-          added.forEach((clientId) => connControlledIds.add(clientId));
+          added.concat(updated).forEach((clientId) => connControlledIds.add(clientId));
           removed.forEach((clientId) => connControlledIds.delete(clientId));
         }
       }

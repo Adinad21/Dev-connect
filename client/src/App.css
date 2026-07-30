@@ -1,168 +1,140 @@
-.auth-card {
-  width: 320px;
-  max-width: 100%;
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  text-align: center;
-}
-
-.session-room {
-  position: fixed;
-  inset: 0;
+.app-shell {
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
 }
 
-.session-header {
+.brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.session-header h2 {
-  font-size: 16px;
-  color: var(--text-h);
-  margin: 0;
-}
-
-.session-meta {
-  font-size: 13px;
-  color: var(--text);
-  text-transform: capitalize;
-}
-
-.session-header button {
-  font: inherit;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--text-h);
-  cursor: pointer;
-}
-
-.session-banner {
-  padding: 10px 20px;
-  background: var(--warning-bg);
-  color: var(--warning-text);
+  gap: var(--space-2);
   font-size: 14px;
-  text-align: center;
-}
-
-.session-editor {
-  flex: 1;
-  min-height: 0;
-}
-
-.queue {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: left;
-}
-
-.queue h2 {
-  font-size: 18px;
-  color: var(--text-h);
-  margin: 0;
-  text-align: center;
-}
-
-.queue label {
-  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text-h);
 }
 
-.queue select {
-  font: inherit;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--text-h);
-}
-
-.queue button {
-  font: inherit;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
+.brand::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  cursor: pointer;
+  box-shadow: 0 0 0 4px var(--accent-bg);
 }
 
-.queue button:disabled {
-  opacity: 0.6;
+.btn {
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
   cursor: default;
 }
 
-.queue .waiting {
-  text-align: center;
-  color: var(--text);
-  margin: 0;
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.queue .session-id {
-  font-size: 12px;
-  color: var(--text);
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-h);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.btn-danger {
+  background: var(--error);
+  color: #2a0d0d;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.auth-card {
+  width: 360px;
+  max-width: 100%;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   text-align: center;
-  word-break: break-all;
+}
+
+.auth-card h1 {
+  font-size: 20px;
+  margin-bottom: var(--space-5);
+}
+
+.auth-card p {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0 0 var(--space-5);
 }
 
 .auth-card form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-4);
   text-align: left;
 }
 
 .auth-card label {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-h);
 }
 
 .auth-card input {
   font: inherit;
-  padding: 8px 10px;
+  padding: 10px 12px;
+  margin-top: var(--space-1);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
   color: var(--text-h);
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.auth-card button[type='submit'] {
-  font: inherit;
-  margin-top: 8px;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-}
-
-.auth-card button[type='submit']:disabled {
-  opacity: 0.6;
-  cursor: default;
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-3);
 }
 
 .auth-card .error {
   color: var(--error);
-  font-size: 14px;
+  font-size: 13px;
   margin: 0;
 }
 
 .auth-card .switch {
-  margin-top: 16px;
-  font-size: 14px;
+  margin-top: var(--space-5);
+  font-size: 13px;
+  color: var(--text);
 }
 
 .auth-card .link {
@@ -172,5 +144,210 @@
   cursor: pointer;
   padding: 0;
   font: inherit;
-  text-decoration: underline;
+  font-weight: 500;
+}
+
+.auth-card .link:hover {
+  color: var(--accent-strong);
+}
+
+.queue {
+  position: relative;
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.queue h2 {
+  font-size: 15px;
+  margin: 0 0 var(--space-1);
+  text-align: center;
+}
+
+.queue label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.queue select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-h);
+}
+
+.queue .waiting {
+  text-align: center;
+  color: var(--text);
+  margin: 0;
+  font-size: 14px;
+}
+
+.queue .waiting::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: var(--space-2);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.toast {
+  position: fixed;
+  top: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--success);
+  color: var(--text-h);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 100;
+  animation: toastIn 0.2s ease-out;
+  white-space: nowrap;
+}
+
+.session-room {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.session-header h2 {
+  font-size: 15px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  display: inline-block;
+}
+
+.presence-dot.online {
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-bg);
+}
+
+.session-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: capitalize;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.typing-indicator {
+  color: var(--accent);
+  text-transform: none;
+}
+
+.session-banner {
+  padding: var(--space-3) var(--space-5);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 13px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.dialog {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-5);
+  width: 320px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.dialog p {
+  color: var(--text-h);
+  font-size: 14px;
+  margin: 0 0 var(--space-5);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.dialog-actions .btn {
+  flex: 1;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

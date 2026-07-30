@@ -43,7 +43,7 @@ export default function Login({ onLogin, onSwitchToSignup }) {
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
+        <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </button>
       </form>

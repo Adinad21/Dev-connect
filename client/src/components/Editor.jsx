@@ -5,19 +5,39 @@ import { MonacoBinding } from "y-monaco";
 
 loader.config({ monaco });
 
+const TYPING_TIMEOUT_MS = 1200;
+
 export default function Editor({ ydoc, provider, language, username }) {
-  const bindingRef = useRef(null);
+  const cleanupRef = useRef(null);
 
   const handleMount = (editor) => {
     const yText = ydoc.getText("monaco");
-    bindingRef.current = new MonacoBinding(yText, editor.getModel(), new Set([editor]), provider.awareness);
+    const binding = new MonacoBinding(yText, editor.getModel(), new Set([editor]), provider.awareness);
     provider.awareness.setLocalStateField("user", { name: username });
+
+    let typingTimeout;
+    const handleUpdate = (update, origin) => {
+      if (origin !== binding) return;
+
+      provider.awareness.setLocalStateField("typing", true);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        provider.awareness.setLocalStateField("typing", false);
+      }, TYPING_TIMEOUT_MS);
+    };
+    ydoc.on("update", handleUpdate);
+
+    cleanupRef.current = () => {
+      clearTimeout(typingTimeout);
+      ydoc.off("update", handleUpdate);
+      binding.destroy();
+    };
   };
 
   useEffect(() => {
     return () => {
-      bindingRef.current?.destroy();
-      bindingRef.current = null;
+      cleanupRef.current?.();
+      cleanupRef.current = null;
     };
   }, [ydoc, provider]);
 
