@@ -6,6 +6,8 @@
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --error: #d92d20;
+  --warning-bg: #fdf0d5;
+  --warning-text: #8a5a00;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -26,6 +28,8 @@
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --error: #f97066;
+    --warning-bg: #3a2e0f;
+    --warning-text: #f0c674;
   }
 }
 

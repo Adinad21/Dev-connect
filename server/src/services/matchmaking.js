@@ -34,6 +34,13 @@ async function findQueueKeys() {
   return keys;
 }
 
+async function clearQueueMarker(io, userId) {
+  const sockets = await io.in(`user:${userId}`).fetchSockets();
+  for (const socket of sockets) {
+    socket.data.queueKey = null;
+  }
+}
+
 async function matchPair(io, userIdA, userIdB, language) {
   const [userA, userB] = await Promise.all([
     User.findById(userIdA).select("username"),
@@ -44,6 +51,8 @@ async function matchPair(io, userIdA, userIdB, language) {
 
   const sessionId = randomUUID();
   registerSession(sessionId, [userIdA, userIdB], language);
+
+  await Promise.all([clearQueueMarker(io, userIdA), clearQueueMarker(io, userIdB)]);
 
   io.to(`user:${userIdA}`).emit("queue:matched", {
     sessionId,

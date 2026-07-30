@@ -17,6 +17,16 @@ export function getSessionInfo(sessionId) {
   return sessions.get(sessionId);
 }
 
+export function getSessionsForUser(userId) {
+  const result = [];
+  for (const [sessionId, info] of sessions) {
+    if (info.participants.has(userId)) {
+      result.push(sessionId);
+    }
+  }
+  return result;
+}
+
 export function clearSession(sessionId) {
   sessions.delete(sessionId);
 }

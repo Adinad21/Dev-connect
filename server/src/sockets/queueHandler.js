@@ -1,6 +1,8 @@
 import { joinQueue, leaveQueue, SKILL_LEVELS } from "../services/matchmaking.js";
+import { getSessionsForUser } from "../services/sessionRegistry.js";
+import { notifyPartnerLeft } from "../services/sessionNotifier.js";
 
-export function registerQueueHandlers(socket) {
+export function registerQueueHandlers(socket, io) {
   socket.on("queue:join", async ({ language, skillLevel } = {}) => {
     if (socket.data.queueKey) {
       socket.emit("queue:error", { error: "already in queue" });
@@ -32,8 +34,13 @@ export function registerQueueHandlers(socket) {
   });
 
   socket.on("disconnect", async () => {
-    if (!socket.data.queueKey) return;
-    await leaveQueue(socket.data.queueKey, socket.data.userId);
-    socket.data.queueKey = null;
+    if (socket.data.queueKey) {
+      await leaveQueue(socket.data.queueKey, socket.data.userId);
+      socket.data.queueKey = null;
+    }
+
+    for (const sessionId of getSessionsForUser(socket.data.userId)) {
+      notifyPartnerLeft(io, sessionId, socket.data.userId);
+    }
   });
 }

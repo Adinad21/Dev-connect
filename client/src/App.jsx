@@ -27,6 +27,7 @@ function App() {
           language={match.language}
           token={token}
           username={user.username}
+          socket={socket}
           onLeave={() => setMatch(null)}
         />
       );

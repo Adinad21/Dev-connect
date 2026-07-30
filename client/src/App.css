@@ -45,6 +45,14 @@
   cursor: pointer;
 }
 
+.session-banner {
+  padding: 10px 20px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: 14px;
+  text-align: center;
+}
+
 .session-editor {
   flex: 1;
   min-height: 0;

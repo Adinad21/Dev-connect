@@ -6,6 +6,7 @@ import * as decoding from "lib0/decoding";
 import { WebSocketServer } from "ws";
 import jwt from "jsonwebtoken";
 import { isSessionParticipant, getSessionInfo, clearSession } from "./sessionRegistry.js";
+import { notifyPartnerLeft } from "./sessionNotifier.js";
 import Session from "../models/Session.js";
 
 const YJS_PATH_PREFIX = "/yjs/";
@@ -14,6 +15,7 @@ const MESSAGE_AWARENESS = 1;
 const PING_INTERVAL_MS = 30000;
 
 const docs = new Map();
+let ioInstance = null;
 
 class SharedDoc extends Y.Doc {
   constructor(name) {
@@ -108,6 +110,10 @@ function closeConn(doc, conn) {
   doc.conns.delete(conn);
   awarenessProtocol.removeAwarenessStates(doc.awareness, Array.from(controlledIds), null);
 
+  if (ioInstance && conn.userId) {
+    notifyPartnerLeft(ioInstance, doc.name, conn.userId);
+  }
+
   if (doc.conns.size === 0) {
     docs.delete(doc.name);
     endSession(doc).catch((err) => console.error("Failed to end session:", err.message));
@@ -189,7 +195,8 @@ function setupConnection(conn, docName) {
   }
 }
 
-export function attachYjsServer(httpServer) {
+export function attachYjsServer(httpServer, io) {
+  ioInstance = io;
   const wss = new WebSocketServer({ noServer: true });
 
   httpServer.on("upgrade", (request, socket, head) => {
@@ -216,6 +223,7 @@ export function attachYjsServer(httpServer) {
     }
 
     wss.handleUpgrade(request, socket, head, (ws) => {
+      ws.userId = userId;
       setupConnection(ws, sessionId);
     });
   });

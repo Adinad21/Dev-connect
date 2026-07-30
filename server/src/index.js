@@ -52,10 +52,10 @@ io.use((socket, next) => {
 
 io.on("connection", (socket) => {
   socket.join(`user:${socket.data.userId}`);
-  registerQueueHandlers(socket);
+  registerQueueHandlers(socket, io);
 });
 
-attachYjsServer(httpServer);
+attachYjsServer(httpServer, io);
 
 const PORT = process.env.PORT || 5000;
 
