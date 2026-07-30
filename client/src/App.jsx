@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { useAuth } from "./hooks/useAuth.js";
+import { useSocket } from "./hooks/useSocket.js";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
+import Queue from "./components/Queue.jsx";
 import "./App.css";
 
 function App() {
-  const { user, login, signup, logout } = useAuth();
+  const { user, token, login, signup, logout } = useAuth();
   const [authMode, setAuthMode] = useState("login");
+  const { socket, connected } = useSocket(token);
 
   if (user) {
     return (
@@ -16,6 +19,7 @@ function App() {
         <button type="button" onClick={logout}>
           Log out
         </button>
+        <Queue socket={socket} connected={connected} />
       </div>
     );
   }
