@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { Server } from "socket.io";
 import { connectDB } from "./services/db.js";
 import authRoutes from "./routes/auth.js";
+import sessionsRoutes from "./routes/sessions.js";
 import { registerQueueHandlers } from "./sockets/queueHandler.js";
 import { startMatchPoller } from "./services/matchmaking.js";
 import { attachYjsServer } from "./services/yjsServer.js";
@@ -20,6 +21,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/sessions", sessionsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: "not found" });

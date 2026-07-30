@@ -34,7 +34,7 @@ async function findQueueKeys() {
   return keys;
 }
 
-async function matchPair(io, userIdA, userIdB) {
+async function matchPair(io, userIdA, userIdB, language) {
   const [userA, userB] = await Promise.all([
     User.findById(userIdA).select("username"),
     User.findById(userIdB).select("username"),
@@ -43,7 +43,7 @@ async function matchPair(io, userIdA, userIdB) {
   if (!userA || !userB) return;
 
   const sessionId = randomUUID();
-  registerSession(sessionId, [userIdA, userIdB]);
+  registerSession(sessionId, [userIdA, userIdB], language);
 
   io.to(`user:${userIdA}`).emit("queue:matched", {
     sessionId,
@@ -70,7 +70,8 @@ async function pollOnce(io) {
 
     if (!userIdA || !userIdB) continue;
 
-    await matchPair(io, userIdA, userIdB);
+    const [, language] = key.split(":");
+    await matchPair(io, userIdA, userIdB, language);
   }
 }
 

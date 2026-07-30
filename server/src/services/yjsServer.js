@@ -5,7 +5,8 @@ import * as encoding from "lib0/encoding";
 import * as decoding from "lib0/decoding";
 import { WebSocketServer } from "ws";
 import jwt from "jsonwebtoken";
-import { isSessionParticipant } from "./sessionRegistry.js";
+import { isSessionParticipant, getSessionInfo, clearSession } from "./sessionRegistry.js";
+import Session from "../models/Session.js";
 
 const YJS_PATH_PREFIX = "/yjs/";
 const MESSAGE_SYNC = 0;
@@ -77,6 +78,29 @@ function send(doc, conn, message) {
   }
 }
 
+async function endSession(doc) {
+  const info = getSessionInfo(doc.name);
+  if (!info) return;
+
+  clearSession(doc.name);
+
+  const finalCode = doc.getText("monaco").toString();
+  const status = finalCode.trim().length === 0 ? "abandoned" : "completed";
+
+  try {
+    await Session.create({
+      participants: Array.from(info.participants),
+      language: info.language,
+      startedAt: info.startedAt,
+      endedAt: new Date(),
+      finalCode,
+      status,
+    });
+  } catch (err) {
+    console.error("Failed to persist session:", err.message);
+  }
+}
+
 function closeConn(doc, conn) {
   if (!doc.conns.has(conn)) return;
 
@@ -86,6 +110,7 @@ function closeConn(doc, conn) {
 
   if (doc.conns.size === 0) {
     docs.delete(doc.name);
+    endSession(doc).catch((err) => console.error("Failed to end session:", err.message));
   }
 
   conn.close();

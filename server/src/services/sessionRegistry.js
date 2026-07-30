@@ -1,10 +1,22 @@
 const sessions = new Map();
 
-export function registerSession(sessionId, userIds) {
-  sessions.set(sessionId, new Set(userIds));
+export function registerSession(sessionId, userIds, language) {
+  sessions.set(sessionId, {
+    participants: new Set(userIds),
+    language,
+    startedAt: new Date(),
+  });
 }
 
 export function isSessionParticipant(sessionId, userId) {
-  const participants = sessions.get(sessionId);
-  return participants ? participants.has(userId) : false;
+  const session = sessions.get(sessionId);
+  return session ? session.participants.has(userId) : false;
+}
+
+export function getSessionInfo(sessionId) {
+  return sessions.get(sessionId);
+}
+
+export function clearSession(sessionId) {
+  sessions.delete(sessionId);
 }
