@@ -2,7 +2,7 @@
 
 **What it is:** Real-time collaborative code editor with skill-based matchmaking for pair programming / interview practice.
 
-**Build order:** Phases below are sequential. Do NOT let Claude Code jump ahead — each phase should work end-to-end before starting the next. This matters for two reasons: (1) you can actually test and understand each layer before the next one sits on top of it, (2) if something breaks, you know which phase broke it.
+**Build order:** Phases below are sequential. Do NOT jump ahead — each phase should work end-to-end before starting the next. This matters for two reasons: (1) you can actually test and understand each layer before the next one sits on top of it, (2) if something breaks, you know which phase broke it.
 
 ---
 
@@ -138,7 +138,7 @@ devconnect/
 
 ---
 
-## 8. Build Phases (feed these to Claude Code one at a time)
+## 8. Build Phases (work through these one at a time)
 
 **Phase 1 — Skeleton:** Express server + MongoDB connection + basic auth (signup/login/JWT). React app with login screen. No real-time yet.
 
@@ -162,4 +162,4 @@ Stop after Phase 3 if you're time-constrained — Phases 1–3 alone already giv
 - What happens on client disconnect mid-session (heartbeat TTL expiry, partner notification)
 - Why doc-level real-time state is ephemeral/in-memory-first and only snapshotted to Mongo, not the reverse
 
-If you can't answer these cold after building it, that's the signal to slow down and actually read the code Claude Code writes — not just accept it.
+If you can't answer these cold after building it, that's the signal to slow down and actually read the code that gets written — not just accept it.
